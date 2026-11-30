@@ -1,21 +1,16 @@
 # Unreleased
 
 ## New features
- - Consolidate the duplicated SQL for all the student program association stage models (`student_program_associations`, `program_services`, `program_participation_statuses`) into the shared macros in `macros/student_program_associations.sql`: `stg_student_program_associations`, `stg_student_program_services`, `stg_student_program_participation_statuses`. 
- - Covers general program association, CTE, homeless, language instruction, migrant education, neglected/delinquent, school food service, section 504, special education, and Title I Part A programs. 
- - `stg_student_program_services` takes an `extra_columns` argument (a list of full SQL expressions, e.g. `['value:cipCode::string as cip_code']`). 
- - There's no column or behavior changes, each model now calls the macro instead with its own descriptor/array/field arguments.
 ## Under the hood
 ## Fixes
 
 # edu_edfi_source v0.7.4
-## New features
-## Changes
 ## Under the hood
 - Raised the minimum required dbt version to `1.10.8` and allowed dbt v2 (`require-dbt-version: [">=1.10.8", "<3.0.0"]`). Projects on dbt `1.10.5` to `1.10.7` need to upgrade dbt before installing this release.
 - Bumped `dbt_utils` from `[">=1.0.0", "<=1.3.0"]` to `[">=1.3.2", "<2.0.0"]`, since `1.3.2` is the first `dbt_utils` release that allows dbt v2.
 - Removed the deprecated `target-path` setting from `dbt_project.yml`. It was set to the default (`target`), so compiled output still goes to the same place.
-## Fixes
+- Consolidated the duplicated SQL in the student program association stage models (`student_program_associations`, `program_services`, `program_participation_statuses`) into shared macros in `macros/student_program_associations.sql`: `stg_student_program_associations`, `stg_student_program_services`, and `stg_student_program_participation_statuses`. This covers general program, CTE, homeless, language instruction, migrant education, neglected/delinquent, school food service, section 504, special education, and Title I Part A models.
+- Added an `extra_columns` argument to `stg_student_program_services` that takes a list of full SQL expressions (e.g. `['value:cipCode::string as cip_code']`). Columns and behavior of the program models are unchanged.
 
 # edu_edfi_source v0.7.3
 ## Under the hood
