@@ -1,6 +1,13 @@
 # Unreleased
 
 ## New features
+- Added `economic_disadvantage` and `gender_identity` to `stg_tpdm__candidates` to support DS 6.0+.
+## Changes
+- Removed `is_economic_disadvantaged` and `gender` from `stg_tpdm__candidates` because their underlying Ed-Fi fields were renamed in DS 6.0. Use `economic_disadvantage` and `gender_identity` instead.
+- Updated `min_rating` and `max_rating` to use the new DS 6.0 fields (`minNumericRating` and `maxNumericRating`) in the following models:
+  - `stg_tpdm__evaluations`
+  - `stg_tpdm__evaluation_objectives`
+  - `stg_tpdm__evaluation_elements`
 ## Under the hood
 ## Fixes
 
