@@ -10,6 +10,8 @@
   - `stg_tpdm__evaluation_elements`
 ## Under the hood
 ## Fixes
+- Updated `stg_tpdm__evaluation_element_ratings` to read rating results from the Ed-Fi `results` field, so they now come through in `v_results` (replacing `v_element_rating_results`). The rating value inside each result is `rating` on DS 5.x and `numericRating` on DS 6.0+.
+- Removed the unused `v_objective_rating_results` column from `stg_tpdm__evaluation_objective_ratings`. Rating results continue to come through in `v_results`.
 
 # edu_edfi_source v0.7.4
 ## Changes
