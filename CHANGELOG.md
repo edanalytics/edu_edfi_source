@@ -4,6 +4,17 @@
 ## Under the hood
 ## Fixes
 
+# edu_edfi_source v0.7.4
+## Changes
+- Removed the `school_year` column from `stg_ef3__stu_program__program_participation_statuses`, so it matches the other program participation status models, which never had it. `fct_student_program_participation_status` in `edu_wh` does not use this column, but any custom models that select it will need to be updated.
+## Under the hood
+- Raised the minimum required dbt version to `1.10.8` and allowed dbt v2 (`require-dbt-version: [">=1.10.8", "<3.0.0"]`). Projects on dbt `1.10.5` to `1.10.7` need to upgrade dbt before installing this release.
+- Bumped `dbt_utils` from `[">=1.0.0", "<=1.3.0"]` to `[">=1.3.2", "<2.0.0"]`, since `1.3.2` is the first `dbt_utils` release that allows dbt v2.
+- Removed the deprecated `target-path` setting from `dbt_project.yml`. It was set to the default (`target`), so compiled output still goes to the same place.
+- Consolidated the duplicated SQL in the student program association stage models (`student_program_associations`, `program_services`, `program_participation_statuses`) into shared macros in `macros/student_program_associations.sql`: `stg_student_program_associations`, `stg_student_program_services`, and `stg_student_program_participation_statuses`. This covers general program, CTE, homeless, language instruction, migrant education, neglected/delinquent, school food service, section 504, special education, and Title I Part A models.
+- Added an `extra_columns` argument to `stg_student_program_services` that takes a list of full SQL expressions (e.g. `['value:cipCode::string as cip_code']`).
+- Moved `v_providers` after `service_end_date` in the homeless, language instruction, neglected/delinquent, special education, and Title I Part A `*__program_services` models, to match the column order of the other program services models. The columns and their values are unchanged, so this only affects code that selects columns by position.
+
 # edu_edfi_source v0.7.3
 ## Under the hood
 - Update License to MPL 2.0
