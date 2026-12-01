@@ -8,6 +8,7 @@ keyed as (
     select
         {{ gen_skey('k_candidate') }},
         {{ gen_skey('k_educator_preparation_program') }},
+        {{ gen_skey('k_application') }},
         candidate_educator_preparation_program_associations.api_year as school_year,
         candidate_educator_preparation_program_associations.*
         {{ extract_extension(model_name=this.name, flatten=True) }}

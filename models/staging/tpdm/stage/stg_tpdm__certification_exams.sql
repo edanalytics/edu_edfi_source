@@ -12,6 +12,7 @@ keyed as (
             'lower(certification_exam_id)',
             'lower(namespace)']
         ) }} as k_certification_exam,
+        {{ edorg_ref(annualize=False) }},
         certification_exams.*,
         certification_exams.api_year as school_year
         {{ extract_extension(model_name=this.name, flatten=True) }}

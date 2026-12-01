@@ -241,6 +241,12 @@
             'annualize': True
         },
 
+        'k_application': {
+            'reference_name': 'application_reference',
+            'col_list': ['applicantProfileIdentifier', 'applicationIdentifier', 'educationOrganizationId'],
+            'annualize': True
+        },
+
         'k_certification_exam': {
             'reference_name': 'certification_exam_reference',
             'col_list': ['certificationExamIdentifier', 'namespace'],

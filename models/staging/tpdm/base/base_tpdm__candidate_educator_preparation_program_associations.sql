@@ -24,7 +24,6 @@ renamed as (
         -- non-identity components
         v:educatorPreparationProgramReference:link:rel::string as ed_org_type,
         v:endDate::date                                        as end_date,
-        v:applicationReference:applicationIdentifier::string   as application_id,
         -- descriptors
         {{ extract_descriptor('v:reasonExitedDescriptor::string') }}      as reason_exited,
         {{ extract_descriptor('v:eppProgramPathwayDescriptor::string') }} as epp_program_pathway,

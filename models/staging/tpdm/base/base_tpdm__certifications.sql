@@ -23,6 +23,7 @@ renamed as (
         v:effectiveDate::date                                         as effective_date,
         v:endDate::date                                               as end_date,
         v:educationOrganizationReference:educationOrganizationId::int as ed_org_id,
+        v:educationOrganizationReference:link:rel::string             as ed_org_type,
         -- descriptors
         {{ extract_descriptor('v:certificationFieldDescriptor::string') }}    as certification_field,
         {{ extract_descriptor('v:certificationLevelDescriptor::string') }}    as certification_level,
