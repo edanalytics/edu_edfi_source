@@ -12,6 +12,7 @@ keyed as (
                 'api_year',
                 'ed_org_id',
                 'lower(evaluation_element_title)',
+                'lower(evaluation_objective_title)',
                 'lower(evaluation_period)',
                 'lower(evaluation_title)',
                 'lower(performance_evaluation_title)',

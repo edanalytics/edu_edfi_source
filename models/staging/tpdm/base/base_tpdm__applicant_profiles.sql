@@ -18,10 +18,25 @@ renamed as (
         -- identity components
         v:applicantProfileIdentifier::string as applicant_profile_id,
         -- non-identity components
-        v:firstName::string   as first_name,
-        v:lastSurname::string as last_name,
+        v:firstName::string                         as first_name,
+        v:lastSurname::string                       as last_name,
+        v:middleName::string                        as middle_name,
+        v:maidenName::string                        as maiden_name,
+        v:generationCodeSuffix::string              as generation_code_suffix,
+        v:personalTitlePrefix::string               as personal_title_prefix,
+        v:preferredFirstName::string                as preferred_first_name,
+        v:preferredLastSurname::string              as preferred_last_name,
+        v:birthDate::date                           as birth_date,
+        v:genderIdentity::string                    as gender_identity,
+        v:hispanicLatinoEthnicity::boolean          as has_hispanic_latino_ethnicity,
+        v:firstGenerationStudent::boolean           as is_first_generation_student,
+        v:highlyQualifiedTeacher::boolean           as is_highly_qualified_teacher,
+        v:yearsOfPriorProfessionalExperience::float as years_of_prior_professional_experience,
+        v:yearsOfPriorTeachingExperience::float     as years_of_prior_teaching_experience,
         -- descriptors
-        {{ extract_descriptor('v:sexDescriptor::string') }} as sex,
+        {{ extract_descriptor('v:sexDescriptor::string') }}                              as sex,
+        {{ extract_descriptor('v:economicDisadvantageDescriptor::string') }}             as economic_disadvantage,
+        {{ extract_descriptor('v:highestCompletedLevelOfEducationDescriptor::string') }} as highest_completed_level_of_education,
         -- unnested lists
         v:addresses                       as v_addresses,
         v:applicantCharacteristics        as v_applicant_characteristics,

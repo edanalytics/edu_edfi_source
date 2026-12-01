@@ -20,6 +20,7 @@ renamed as (
         v:staffReference:staffUniqueId::string           as staff_unique_id,
         -- non-identity components
         v:beginDate::date as begin_date,
+        v:endDate::date   as end_date,
         -- descriptors
         {{ extract_descriptor('v:staffToCandidateRelationshipDescriptor::string') }} as staff_to_candidate_relationship,
         -- references

@@ -241,6 +241,12 @@
             'annualize': True
         },
 
+        'k_application': {
+            'reference_name': 'application_reference',
+            'col_list': ['applicantProfileIdentifier', 'applicationIdentifier', 'educationOrganizationId'],
+            'annualize': True
+        },
+
         'k_certification_exam': {
             'reference_name': 'certification_exam_reference',
             'col_list': ['certificationExamIdentifier', 'namespace'],
@@ -498,8 +504,14 @@
     {% for skey_var in skey_vars %}
       {% set concatted_keys = skey_ref + ':' + skey_var %}
 
-      {#- hack: if key contains Date, coerce to drop timestamp info -#}
-      {% if 'Date' in skey_var %}
+      {#- hack: if key contains Date, coerce to drop timestamp info.
+          Exception: some Ed-Fi key fields are date-times, where the time is part of the natural key
+          (for example, a person can be rated on the same evaluation more than once in a day).
+          Those are cast to timestamp so they hash the same way as the base models that define them. -#}
+      {% set datetime_key_vars = ['evaluationDate'] %}
+      {% if skey_var in datetime_key_vars %}
+        {%- set concatted_keys = concatted_keys + '::timestamp' %}
+      {% elif 'Date' in skey_var %}
         {%- set concatted_keys = concatted_keys + '::string::date' %}
       {% endif %}
 

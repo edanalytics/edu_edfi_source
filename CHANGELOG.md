@@ -1,8 +1,30 @@
 # Unreleased
 
 ## New features
+- Added `economic_disadvantage` and `gender_identity` to `stg_tpdm__candidates` to support DS 6.0+.
+- Added support for additional TPDM fields available in DS 6.1 across the following models:
+  - `stg_tpdm__candidates`: Tuition costs, previous careers, background checks, candidate characteristics, program degrees, indicators, and international addresses.
+  - `stg_tpdm__applicant_profiles`: Personal information, demographics, professional and teaching experience, and educational background.
+  - `stg_tpdm__applications`: Application dates, withdrawal information, employment status, academic subjects, recruitment and hiring information, and open staff position references.
+  - `stg_tpdm__fieldwork_experiences`: Hours completed, co-teaching dates, and school references.
+  - `stg_tpdm__certifications`: Certification dates and education organization references.
+  - `stg_tpdm__certification_exams`: Education organization references.
+  - `stg_tpdm__certification_exam_results`: Student assessment references.
+  - `stg_tpdm__candidate_educator_preparation_program_associations`: Application references and candidate indicators.
+  - `stg_tpdm__candidate_relationship_to_staff_associations`: Relationship end dates.
+  - `stg_tpdm__evaluation_ratings`: Evaluation duration and comments.
+## Changes
+- Removed `is_economic_disadvantaged` and `gender` from `stg_tpdm__candidates` because their underlying Ed-Fi fields were renamed in DS 6.0. Use `economic_disadvantage` and `gender_identity` instead.
+- Updated `min_rating` and `max_rating` to use the new DS 6.0 fields (`minNumericRating` and `maxNumericRating`) in the following models:
+  - `stg_tpdm__evaluations`
+  - `stg_tpdm__evaluation_objectives`
+  - `stg_tpdm__evaluation_elements`
 ## Under the hood
 ## Fixes
+- Updated `stg_tpdm__evaluation_element_ratings` to read rating results from the Ed-Fi `results` field, so they now come through in `v_results` (replacing `v_element_rating_results`). The rating value inside each result is `rating` on DS 5.x and `numericRating` on DS 6.0+.
+- Removed the unused `v_objective_rating_results` column from `stg_tpdm__evaluation_objective_ratings`. Rating results continue to come through in `v_results`.
+- Added `evaluation_objective_title` to `k_evaluation_element` in `stg_tpdm__evaluation_elements`, to match the Ed-Fi natural key and the `k_evaluation_element` foreign key built by `gen_skey`. `k_evaluation_element` on `stg_tpdm__evaluation_element_ratings` and `stg_tpdm__rubric_dimensions` now joins to `stg_tpdm__evaluation_elements`. The values of `k_evaluation_element` change with this release.
+- Updated `gen_skey` to keep the time on `evaluationDate`, which is a date-time in Ed-Fi and part of the natural key for evaluation ratings. `k_evaluation_rating` on `stg_tpdm__evaluation_objective_ratings` and `k_evaluation_objective_rating` on `stg_tpdm__evaluation_element_ratings` now join to their parent models. The values of these two foreign keys change with this release.
 
 # edu_edfi_source v0.7.4
 ## Changes

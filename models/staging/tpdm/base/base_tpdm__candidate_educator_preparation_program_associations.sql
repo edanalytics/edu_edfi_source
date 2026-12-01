@@ -30,7 +30,9 @@ renamed as (
         -- unnested lists
         v:degreeSpecializations as v_degree_specializations,
         v:cohortYears           as v_cohort_years,
+        v:candidateIndicators   as v_candidate_indicators,
         -- references
+        v:applicationReference                as application_reference,
         v:candidateReference                  as candidate_reference,
         v:educatorPreparationProgramReference as educator_preparation_program_reference,
         -- edfi extensions

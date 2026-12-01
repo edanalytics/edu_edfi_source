@@ -25,8 +25,8 @@ renamed as (
         {{ extract_descriptor('v:performanceEvaluationReference:termDescriptor::string') }}                      as academic_term,
         -- non-identity components
         v:evaluationDescription::string       as evaluation_description,
-        v:minRating::float                    as min_rating,
-        v:maxRating::float                    as max_rating,
+        v:minNumericRating::float             as min_rating,
+        v:maxNumericRating::float             as max_rating,
         v:interRaterReliabilityScore::integer as inter_rater_reliability_score,
         -- descriptors
         {{ extract_descriptor('v:evaluationTypeDescriptor::string') }} as evaluation_type,

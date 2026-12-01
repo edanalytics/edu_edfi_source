@@ -19,7 +19,11 @@ renamed as (
         v:certificationIdentifier::string as certification_id,
         v:namespace::string               as namespace,
         -- non-identity components
-        v:certificationTitle::string as certification_title,
+        v:certificationTitle::string                                  as certification_title,
+        v:effectiveDate::date                                         as effective_date,
+        v:endDate::date                                               as end_date,
+        v:educationOrganizationReference:educationOrganizationId::int as ed_org_id,
+        v:educationOrganizationReference:link:rel::string             as ed_org_type,
         -- descriptors
         {{ extract_descriptor('v:certificationFieldDescriptor::string') }}    as certification_field,
         {{ extract_descriptor('v:certificationLevelDescriptor::string') }}    as certification_level,
@@ -31,7 +35,9 @@ renamed as (
         -- unnested lists
         v:certificationExams as v_certification_exams,
         v:gradeLevels        as v_grade_levels,
-        v:routes             as v_routes
+        v:routes             as v_routes,
+        -- references
+        v:educationOrganizationReference as education_organization_reference
     from certifications
 )
 select * from renamed

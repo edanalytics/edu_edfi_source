@@ -12,6 +12,7 @@ keyed as (
             'lower(certification_id)',
             'lower(namespace)']
         ) }} as k_certification,
+        {{ edorg_ref(annualize=False) }},
         certifications.*
         {{ extract_extension(model_name=this.name, flatten=True) }}
     from certifications
