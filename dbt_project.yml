@@ -32,6 +32,8 @@ models:
           +materialized: view
           finance:
             +schema: finance_stage
+          sedm:
+            +schema: sedm_stage
         intermediate:
           +materialized: ephemeral
           int_ef3__deduped_descriptors:
@@ -41,12 +43,9 @@ models:
           +materialized: table
           finance:
             +schema: finance_stage
+          sedm:
+            +schema: sedm_stage
       tpdm:
-        base:
-          +materialized: view
-        stage:
-          +materialized: table
-      sedm:
         base:
           +materialized: view
         stage:
