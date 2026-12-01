@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2022 Education Analytics
+# SPDX-License-Identifier: MPL-2.0
+
+version: 2
+
+anchors:
+  - k_student: &ref_k_student
+    - relationships:
+        arguments:
+          to: ref('stg_ef3__students')
+          field: k_student
+        config:
+          tags: ['ref_integrity']
+
+  - k_staff: &ref_k_staff
+    - relationships:
+        arguments:
+          to: ref('stg_ef3__staffs')
+          field: k_staff
+        config:
+          tags: ['ref_integrity']
+
+  - k_student_iep: &ref_k_student_iep
+    - relationships:
+        arguments:
+          to: ref('stg_ef3__student_ieps')
+          field: k_student_iep
+        config:
+          tags: ['ref_integrity']
+
+models:
+  - name: stg_ef3__student_ieps
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep
+        data_tests:
+          - unique
+          - not_null
+      - name: k_student
+        data_tests:
+          *ref_k_student
+
+  - name: stg_ef3__stu_iep__disabilities
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+
+  - name: stg_ef3__stu_iep__accommodations
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+
+  - name: stg_ef3__stu_iep__idea_events
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+
+  - name: stg_ef3__idea_events
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_idea_event
+        data_tests:
+          - unique
+          - not_null
+      - name: k_student
+        data_tests:
+          *ref_k_student
+
+  - name: stg_ef3__student_iep_goals
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep_goal
+        data_tests:
+          - unique
+          - not_null
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+      - name: k_student
+        data_tests:
+          *ref_k_student
+
+  - name: stg_ef3__student_iep_service_prescriptions
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep_service_prescription
+        data_tests:
+          - unique
+          - not_null
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+      - name: k_student
+        data_tests:
+          *ref_k_student
+
+  - name: stg_ef3__stu_iep_service_prescription__staffs
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_staff
+        data_tests:
+          *ref_k_staff
+
+  - name: stg_ef3__student_iep_service_deliveries
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+    columns:
+      - name: k_student_iep_service_delivery
+        data_tests:
+          - unique
+          - not_null
+      - name: k_student_iep
+        data_tests:
+          *ref_k_student_iep
+      - name: k_student
+        data_tests:
+          *ref_k_student
+
+  - name: stg_ef3__stu_iep_service_delivery__providers
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
