@@ -24,13 +24,14 @@ renamed as (
         -- non-identity components
         v:attemptNumber::int                      as attempt_number,
         v:certificationExamPassIndicator::boolean as certification_exam_pass_indicator,
-        v:certificationExamScore::number as certification_exam_score,
+        v:certificationExamScore::number          as certification_exam_score,
         -- descriptors
-        {{ extract_descriptor('v:certificationExamStatusDescriptor::string') }} as certification_exam_status_descriptor,
+        {{ extract_descriptor('v:certificationExamStatusDescriptor::string') }}      as certification_exam_status_descriptor,
         {{ extract_descriptor('v:personReference:sourceSystemDescriptor::string') }} as person_source_system_descriptor,
         -- references
-        v:certificationExamReference as certification_exam_reference,
-        v:personReference            as person_reference
+        v:certificationExamReference                  as certification_exam_reference,
+        v:certificationExamStudentAssessmentReference as certification_exam_student_assessment_reference,
+        v:personReference                             as person_reference
     from certification_exam_results
 )
 select * from renamed

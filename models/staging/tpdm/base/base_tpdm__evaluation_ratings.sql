@@ -28,6 +28,8 @@ renamed as (
         {{ extract_descriptor('v:performanceEvaluationRatingReference:termDescriptor::string') }}         as academic_term,
         -- non-identity components
         v:sectionReference:sectionIdentifier::string as section_id,
+        v:actualDuration::int                        as actual_duration,
+        v:comments::string                           as comments,
         -- descriptors
         {{ extract_descriptor('v:evaluationRatingStatusDescriptor::string') }} as evaluation_rating_status,
         {{ extract_descriptor('v:evaluationRatingLevelDescriptor::string') }}  as evaluation_rating_level,

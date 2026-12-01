@@ -23,10 +23,15 @@ renamed as (
         v:educatorPreparationProgramReference:educationOrganizationId::int as ed_org_id,
         v:educatorPreparationProgramReference:link:rel::string             as ed_org_type,
         v:endDate::date                                                    as end_date,
+        v:hoursCompleted::float                                            as hours_completed,
+        v:coteaching:coteachingBeginDate::date                             as coteaching_begin_date,
+        v:coteaching:coteachingEndDate::date                               as coteaching_end_date,
+        v:schoolReference:schoolId::int                                    as school_id,
         -- descriptors
         {{ extract_descriptor('v:fieldworkTypeDescriptor::string') }} as fieldwork_type,
         -- references
         v:educatorPreparationProgramReference as educator_preparation_program_reference,
+        v:schoolReference                     as school_reference,
         v:studentReference                    as student_reference
     from fieldwork_experiences
 )

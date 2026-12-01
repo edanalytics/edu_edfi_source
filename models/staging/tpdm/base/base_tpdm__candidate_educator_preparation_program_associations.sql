@@ -24,13 +24,16 @@ renamed as (
         -- non-identity components
         v:educatorPreparationProgramReference:link:rel::string as ed_org_type,
         v:endDate::date                                        as end_date,
+        v:applicationReference:applicationIdentifier::string   as application_id,
         -- descriptors
         {{ extract_descriptor('v:reasonExitedDescriptor::string') }}      as reason_exited,
         {{ extract_descriptor('v:eppProgramPathwayDescriptor::string') }} as epp_program_pathway,
         -- unnested lists
         v:degreeSpecializations as v_degree_specializations,
         v:cohortYears           as v_cohort_years,
+        v:candidateIndicators   as v_candidate_indicators,
         -- references
+        v:applicationReference                as application_reference,
         v:candidateReference                  as candidate_reference,
         v:educatorPreparationProgramReference as educator_preparation_program_reference,
         -- edfi extensions

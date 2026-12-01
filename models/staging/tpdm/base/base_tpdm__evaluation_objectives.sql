@@ -27,8 +27,8 @@ renamed as (
         -- non-identity components
         v:evaluationObjectiveDescription::string as evaluation_objective_description,
         v:sortOrder::int                         as sort_order,
-        v:minNumericRating::float as min_rating,
-        v:maxNumericRating::float as max_rating,
+        v:minNumericRating::float                as min_rating,
+        v:maxNumericRating::float                as max_rating,
         -- descriptors
         {{ extract_descriptor('v:evaluationTypeDescriptor::string') }} as evaluation_type,
         -- unflattened lists
