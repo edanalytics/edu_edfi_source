@@ -346,29 +346,29 @@
         },
         'k_idea_event': {
             'reference_name': 'idea_event_reference',
-            'col_list': ['ed_org_id',
-                         'idea_event_id',
-                         'student_unique_id',
-                        'idea_event'],
+            'col_list': ['educationOrganizationId',
+                         'ideaEventIdentifier',
+                         'ideaEventTypeDescriptor',
+                         'studentUniqueId'],
             'annualize': True
         },
         'k_student_iep': {
             'reference_name': 'student_iep_reference',
-            'col_list': ['iep_finalized_date',
-                         'ed_org_id',
-                         'student_iep_association_id',
-                         'student_unique_id'],
+            'col_list': ['educationOrganizationId',
+                         'iepFinalizedDate',
+                         'studentIEPIdentifier',
+                         'studentUniqueId'],
             'annualize': True
         },
         'k_student_iep_service_prescription': {
-            'reference_name': 'student_iep_reference',
-            'col_list': ['iep_service_id',
-                         'ed_org_id',
-                         'service_prescription',
-                         'service_prescription_date',
-                         'student_iep_association_id',
-                         'student_unique_id'],
-            'annualize': False
+            'reference_name': 'student_iep_service_prescription_reference',
+            'col_list': ['educationOrganizationId',
+                         'iepFinalizedDate',
+                         'servicePrescriptionDate',
+                         'servicePrescriptionDescriptor',
+                         'studentIEPIdentifier',
+                         'studentUniqueId'],
+            'annualize': True
         },
 
         'k_balance_sheet_dimension': {
