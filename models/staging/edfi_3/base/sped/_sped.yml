@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2022 Education Analytics
+# SPDX-License-Identifier: MPL-2.0
+
+version: 2
+
+models:
+  - name: base_ef3__student_ieps
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+  - name: base_ef3__idea_events
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+  - name: base_ef3__student_iep_goals
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+  - name: base_ef3__student_iep_service_prescriptions
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"
+  - name: base_ef3__student_iep_service_deliveries
+    config:
+      tags: ['sped']
+      enabled: "{{ var('src:domain:sped:enabled', False) }}"

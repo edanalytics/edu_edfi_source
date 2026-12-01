@@ -34,8 +34,12 @@ renamed as (
         v:ideaEligibility::boolean                                    as is_idea_eligible,
         v:iepBeginDate::date                                          as iep_begin_date,
         v:iepEndDate::date                                            as iep_end_date,
-        v:iepReviewDate::date                                         as iep_review_date,
-        v:lastEvaluationDate::date                                    as last_evaluation_date,
+        -- DS 6.0 renamed iepReviewDate to iepLastReviewDate and lastEvaluationDate to iepLastEvaluationDate
+        coalesce(v:iepLastReviewDate::date, v:iepReviewDate::date)               as iep_review_date,
+        coalesce(v:iepLastEvaluationDate::date, v:lastEvaluationDate::date)      as last_evaluation_date,
+        -- added in DS 6.0, null for earlier data standards
+        v:iepReviewDueDate::date                                      as iep_review_due_date,
+        v:iepEvaluationDueDate::date                                  as iep_evaluation_due_date,
         v:medicallyFragile::boolean                                   as is_medically_fragile,
         v:multiplyDisabled::boolean                                   as is_multiply_disabled,
         v:schoolHoursPerWeek::float                                   as school_hours_per_week,
