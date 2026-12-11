@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2022 Education Analytics
+# SPDX-License-Identifier: MPL-2.0
+
+version: 2
+
+models:
+  - name: base_ef3__survey_question_responses
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__survey_questions
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__survey_responses
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__surveys
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__survey_sections
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__survey_section_responses
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
+  - name: base_ef3__survey_response_education_organization_target_associations
+    config:
+      tags: ['survey']
+      enabled: "{{ var('src:domain:survey:enabled', True) }}"
