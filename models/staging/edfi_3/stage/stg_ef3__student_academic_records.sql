@@ -3,7 +3,7 @@
 
 {{ config(
     materialized=var('edu:edfi_source:large_stg_materialization', 'table'),
-    unique_key=['k_student_academic_record'],
+    unique_key=['k_student_academic_record', 'api_year'],
     post_hook=["{{edu_edfi_source.stg_post_hook_delete()}}"]
 ) }}
 with base_academic_records as (
@@ -32,12 +32,14 @@ keyed as (
         {{ extract_extension(model_name=this.name, flatten=True) }}
     from base_academic_records
 ),
+-- Staging keeps one row per record per API year.
+-- int_ef3__student_academic_records picks the newest API year per student and school year.
 deduped as (
     {{
         dbt_utils.deduplicate(
             relation='keyed',
-            partition_by='k_student_academic_record',
-            order_by='api_year desc, last_modified_timestamp desc, pull_timestamp desc'
+            partition_by='k_student_academic_record, api_year',
+            order_by='last_modified_timestamp desc, pull_timestamp desc'
         )
     }}
 )

@@ -314,6 +314,10 @@ models:
   - name: stg_ef3__course_transcripts
     config:
       tags: ['core']
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [k_course, k_student_academic_record, course_attempt_result]
     columns:
       - name: k_course
         tests:
@@ -742,6 +746,11 @@ models:
   - name: stg_ef3__student_academic_records
     config:
       tags: ['core']
+    tests:
+      # Staging keeps one row per record per API year. int_ef3__student_academic_records picks the year.
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [k_student_academic_record, api_year]
     columns:
       - name: k_student
         tests:

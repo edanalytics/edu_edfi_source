@@ -1,6 +1,14 @@
 # Unreleased
-
 ## New features
+- Added `int_ef3__student_academic_records` to keep academic records from the newest API year per tenant, student, and school year, preventing duplicates caused by recoded academic terms.
+- Added `int_ef3__course_transcripts` to keep transcripts aligned with the selected academic records, prioritizing the newest API year with transcripts while preserving older transcripts when omitted from newer resends.
+- Added `int_ef3__student_academic_records__gpas` to combine list and deprecated GPA fields, retaining GPAs from the newest API year with non-null values.
+- Added `int_ef3__student_academic_records__diplomas` and `int_ef3__student_academic_records__academic_honors` to unnest diplomas and honors from the selected academic records. Extension configurations retain their original staging model names.
+## Changes
+- Changed `stg_ef3__student_academic_records` to retain one row per record per API year, with a `unique_key` of `[k_student_academic_record, api_year]`. This is a breaking change for custom models, which should reference `int_ef3__student_academic_records` instead.
+- Removed cross-year deduplication from `stg_ef3__course_transcripts`, retaining records from all API years. This is a breaking change for custom models, which should reference `int_ef3__course_transcripts` instead.
+- Removed `stg_ef3__student_academic_records__diplomas` and `stg_ef3__student_academic_records__academic_honors`. This is a breaking change for custom models referencing them, which should use their corresponding intermediate models instead.
+
 ## Under the hood
 ## Fixes
 
