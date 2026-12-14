@@ -36,14 +36,6 @@ no_deletes as (
     {% if not is_incremental() %}
     where not is_deleted
     {% endif %}
-),
-final_deduped as (
-    {{
-        dbt_utils.deduplicate(
-            relation='no_deletes',
-            partition_by='course_code, course_ed_org_id, k_student_academic_record, course_attempt_result',
-            order_by='api_year desc, last_modified_timestamp desc, pull_timestamp desc'
-        )
-    }}
 )
-select * from final_deduped
+-- Cross-year selection happens in int_ef3__course_transcripts, which keeps the newest API year per student and school year.
+select * from no_deletes

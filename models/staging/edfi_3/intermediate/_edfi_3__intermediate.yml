@@ -8,3 +8,53 @@ models:
     config:
       tags: ['assessment']
       enabled: "{{ var('src:domain:assessment:enabled', True) }}"
+
+  - name: int_ef3__student_academic_records
+    description: >
+      Student academic records from the newest API year that sent a record for each tenant, student and school year.
+      Staging keeps every API year, and this model keeps only the newest one, so ODSs are never mixed inside a student year.
+    config:
+      tags: ['core']
+    columns:
+      - name: k_student_academic_record
+        tests:
+          - unique
+          - not_null
+
+  - name: int_ef3__student_academic_records__diplomas
+    description: Diplomas unnested from int_ef3__student_academic_records, so they follow the same newest API year.
+    config:
+      tags: ['core']
+
+  - name: int_ef3__student_academic_records__academic_honors
+    description: Academic honors unnested from int_ef3__student_academic_records, so they follow the same newest API year.
+    config:
+      tags: ['core']
+
+  - name: int_ef3__student_academic_records__gpas
+    description: >
+      GPAs from the newest API year that sent a non-null GPA for each tenant, student and school year.
+      This can be an older API year than int_ef3__student_academic_records keeps, when a newer ODS resent the record without its GPA.
+      Null GPA rows are removed before the newest API year is picked.
+    config:
+      tags: ['core']
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [k_student_academic_record, gpa_type]
+    columns:
+      - name: gpa_value
+        tests:
+          - not_null
+
+  - name: int_ef3__course_transcripts
+    description: >
+      Course transcripts for the academic records int_ef3__student_academic_records kept, from the newest API year
+      that sent transcripts for each record. When a newer ODS resent the record without its transcripts, the older
+      transcripts are kept.
+    config:
+      tags: ['core']
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [k_course, k_student_academic_record, course_attempt_result]

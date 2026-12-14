@@ -1,9 +1,16 @@
 -- SPDX-FileCopyrightText: 2022 Education Analytics
 -- SPDX-License-Identifier: MPL-2.0
 
-with stg_academic_records as (
-    select * from {{ ref('stg_ef3__student_academic_records') }}
+{{ config(materialized='table') }}
+
+-- This model unnests diplomas from int_ef3__student_academic_records,
+-- which already holds only the newest API year per student and school year, so no extra filter is needed here.
+-- Extension columns are still looked up under the old staging model name, stg_ef3__student_academic_records__diplomas,
+-- because implementations configure their extensions under that name.
+with int_academic_records as (
+    select * from {{ ref('int_ef3__student_academic_records') }}
 ),
+
 flattened as (
     select
         tenant_code,
@@ -26,15 +33,17 @@ flattened as (
         value:issuerOriginURL::string as issuer_origin_url,
         -- edfi extensions
         value:_ext as v_ext
-    from stg_academic_records
+    from int_academic_records
         {{ json_flatten('v_diplomas') }}
 ),
+
 -- pull out extensions from v_diplomas.v_ext to their own columns
 extended as (
     select
         flattened.*
-        {{ extract_extension(model_name=this.name, flatten=True) }}
+        {{ extract_extension(model_name='stg_ef3__student_academic_records__diplomas', flatten=True) }}
 
     from flattened
 )
+
 select * from extended
